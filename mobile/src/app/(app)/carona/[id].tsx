@@ -21,6 +21,7 @@ import { cancelRideReminder, scheduleRideReminder } from '@/services/notificatio
 import { fontSize, spacing, useColors } from '@/theme/theme';
 import { confirmAction, showMessage } from '@/utils/dialog';
 import { formatDateTime, formatMoney, maskPhone } from '@/utils/format';
+import { goBackOr } from '@/utils/navigation';
 
 function InfoLine({ icon, text }: { icon: ComponentProps<typeof Ionicons>['name']; text: string }) {
   const c = useColors();
@@ -213,7 +214,7 @@ function DriverActions({ ride, onChanged }: { ride: Ride; onChanged: () => void 
         await rideRepository.remove(ride.id);
         await cancelRideReminder(ride.id);
       },
-      () => router.back(),
+      () => goBackOr('/caronas'),
     );
   }
 

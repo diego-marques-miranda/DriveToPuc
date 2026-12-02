@@ -20,6 +20,7 @@ import {
 import { fontSize, spacing, useColors } from '@/theme/theme';
 import { showMessage } from '@/utils/dialog';
 import { maskPhone } from '@/utils/format';
+import { goBackOr } from '@/utils/navigation';
 
 type Field = 'name' | 'email' | 'phone' | 'password' | 'confirm' | 'role';
 
@@ -112,7 +113,7 @@ export default function RegisterScreen() {
 
         <InlineError message={formError} />
         <Button label="Criar conta" icon="person-add-outline" onPress={handleRegister} loading={loading} />
-        <Button label="Já possui uma conta? Entrar" variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/login'))} />
+        <Button label="Já possui uma conta? Entrar" variant="ghost" onPress={() => goBackOr('/login')} />
       </View>
     </Screen>
   );

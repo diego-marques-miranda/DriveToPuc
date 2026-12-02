@@ -1,4 +1,4 @@
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -12,6 +12,7 @@ import { normalizePlate, validatePlate, validateRequired, validateVehicleSeats }
 import { vehicleRepository } from '@/repositories/vehicleRepository';
 import { spacing } from '@/theme/theme';
 import { confirmAction, showMessage } from '@/utils/dialog';
+import { goBackOr } from '@/utils/navigation';
 
 type Field = 'brand' | 'model' | 'color' | 'plate' | 'seats';
 
@@ -56,7 +57,7 @@ export default function VehicleFormScreen() {
     } else {
       showMessage('Pronto', successMessage);
     }
-    router.back();
+    goBackOr('/veiculos');
   }
 
   async function handleSave() {
