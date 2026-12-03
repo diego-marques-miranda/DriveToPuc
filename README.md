@@ -56,8 +56,8 @@ npm start                   # QR Code para abrir no celular pelo app Expo Go
 1. Crie um projeto em https://supabase.com.
 2. No **SQL Editor**, execute em ordem os arquivos de `supabase/migrations/`.
 3. Execute `supabase/seed.sql` para criar as contas de teste.
-4. Em **Authentication → Sign In / Providers → Email**, desative **Confirm email** para que novos cadastros
-   entrem direto (o envio de e-mail padrão do Supabase só funciona para membros da organização).
+4. Em **Authentication → Sign In / Providers**, desative **Confirm email** (seção User Signups) para que novos
+   cadastros entrem direto (o envio de e-mail padrão do Supabase só funciona para membros da organização).
 5. Copie **Project URL** e a **publishable key** (Project Settings → API) para o `.env`.
 
 ## Gerar o APK (sem Android Studio)
